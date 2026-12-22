@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PassStream — Tous nos abonnements</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #09090b; }
+    .bg-grid {
+      background-size: 48px 48px;
+      background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+    }
+    .glass-card {
+      background: rgba(24, 24, 27, 0.65);
+      backdrop-filter: blur(12px);
+    }
+    .btn-active {
+      border-color: rgba(16, 185, 129, 0.7) !important;
+      background-color: rgba(16, 185, 129, 0.15) !important;
+      color: #6ee7b7 !important;
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 antialiased relative overflow-x-hidden">
+
+  <!-- Modale d'avertissement bloquante -->
+  <div id="dev-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-zinc-950/95 backdrop-blur-md p-4">
+    <div class="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl text-center">
+      <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+
+      <h2 class="text-lg font-semibold text-white">Information importante</h2>
+      <p class="mt-2 text-sm text-zinc-300 leading-relaxed">
+        Ce site est en cours de développement. Il y aura diverses formations ainsi que de nouvelles offres dès qu'elles seront disponibles.
+      </p>
+
+      <div class="mt-5 text-left">
+        <label for="confirm-input" class="block text-xs font-medium text-zinc-400 mb-1.5">
+          Tapez <span class="text-white font-semibold">okay</span> pour accepter et accéder au site :
+        </label>
+        <input
+          id="confirm-input"
+          type="text"
+          placeholder="Écrivez okay..."
+          autocomplete="off"
+          oninput="checkOkay()"
+          class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+        />
+      </div>
+
+      <button
+        id="confirm-btn"
+        type="button"
+        onclick="closeModal()"
+        disabled
+        class="mt-4 w-full rounded-xl bg-zinc-800 py-2.5 text-sm font-semibold text-zinc-500 transition cursor-not-allowed"
+      >
+        Accéder au site
+      </button>
+    </div>
+  </div>
+
+  <!-- Décor subtil -->
+  <div class="pointer-events-none fixed inset-0 bg-grid -z-20"></div>
+  <div class="pointer-events-none fixed top-[-15%] left-1/2 -translate-x-1/2 w-[700px] h-[450px] rounded-full bg-emerald-500/10 blur-[120px] -z-10"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="#" class="flex items-center gap-2 text-lg font-semibold text-white">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400 text-xs font-bold border border-emerald-500/20">P</span>
+        <span>Pass<span class="text-zinc-500">Stream</span></span>
+      </a>
+      <a href="https://t.me/Skhan210" target="_blank" rel="noopener noreferrer"
+         class="rounded-full bg-white px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-emerald-400">
+        Commander sur Telegram
+      </a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 py-14">
+    <!-- Hero -->
+    <section class="text-center mb-12">
+      <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        Livraison rapide • Contact direct
+      </span>
+      <h1 class="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+        Nos abonnements
+      </h1>
+      <p class="mx-auto mt-3 max-w-lg text-sm text-zinc-400">
+        Sélectionnez votre produit et votre durée, le lien Telegram se met à jour automatiquement (<span class="text-white">@Skhan210</span>).
+      </p>
+    </section>
+
+    <!-- Grille complète des produits -->
+    <section class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+      <!-- 1. Spotify / Standard -->
+      <article class="glass-card flex flex-col justify-between rounded-2xl border border-zinc-800 p-6 transition hover:border-emerald-500/40">
+        <div>
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-white">Spotify / Standard</h2>
+            <span class="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400">Populaire</span>
+          </div>
+          <p class="mt-1 text-xs text-zinc-400">Choisissez votre durée :</p>
+
+          <div class="mt-4 grid grid-cols-2 gap-2" id="group-spotify">
+            <button type="button" onclick="selectPlan('spotify', '1 mois', 6, this)" class="btn-active rounded-xl border border-zinc-800 bg-zinc-900 px-2 py-2 text-xs font-medium text-zinc-300 transition cursor-pointer">1 mois — 6€</button>
+            <button type="button" onclick="selectPlan('spotify', '3 mois', 20, this)" class="rounded-xl border border-zinc-800 bg-zinc-900 px-2 py-2 text-xs font-medium text-zinc-300 hover:border-zinc-600 transition cursor-pointer">3 mois — 20€</button>
+            <button type="button" onclick="selectPlan('spotify', '6 mois', 30, this)" class="rounded-xl border border-zinc-800 bg-zinc-900 px-2 py-2 text-xs font-medium text-zinc-300 hover:border-zinc-600 transition cursor-pointer">6 mois — 30€</button>
+            <button type="button" onclick="selectPlan('spotify', '12 mois', 50, this)" class="rounded-xl border border-zinc-800 bg-zinc-900 px-2 py-2 text-xs font-medium text-zinc-300 hover:border-zinc-600 transition cursor-pointer">12 mois — 50€</button>
+          </div>
+
+          <div class="mt-5 flex items-baseline gap-2">
+            <span id="price-spotify" class="text-3xl font-bold text-white">6€</span>
+            <span id="label-spotify" class="text-xs text-zinc-500">/ 1 mois</span>
+          </div>
+        </div>
+        <a id="cta-spotify" href="https://t.me/Skhan210?text=Bonjour,%20je%20souhaite%20Spotify%20/%20Standard%20(1%20mois%20%C3%A0%206%E2%82%AC)." target="_blank" rel="noopener noreferrer"
+           class="mt-5 block w-full rounded-xl bg-white py-2.5 text-center text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400">
+          Commander
+        </a>
+      </article>
+
+      <!-- 2. Apple Music -->
+      <article class="glass-card flex flex-col justify-between rounded-2xl border border-amber-500/40 p-6 transition hover:border-amber-400 relative overflow-hidden">
+        <div class="pointer-events-none absolute top-0 right-0 h-20 w-20 bg-amber-500/10 blur-2xl"></div>
+        <div>
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-white">Apple Music</h2>
+            <span class="rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300">Belle affaire</span>
+          </div>
+          <p class="mt-1 text-xs text-zinc-400">Audio spatial, sans pub et hors ligne.</p>
+
+          <div class="mt-4 rounded-xl border border-zinc-800 bg-zinc-900/70 px-3 py-2 text-xs flex justify-between text-zinc-300">
+            <span>Durée incluse</span>
+            <span class="font-semibold text-white">12 mois</span>
+          </div>
+
+          <div class="mt-5 flex items-baseline gap-2">
+            <span class="text-3xl font-bold text-white">60€</span>
+            <span class="text-xs text-zinc-500">/ 12 mois</span>
+          </div>
+        </div>
+        <a href="https://t.me/Skhan210?text=Bonjour,%20je%20souhaite%20commander%20Apple%20Music%20(12%20mois%20%C3%A0%2060%E2%82%AC)." target="_blank" rel="noopener noreferrer"
+           class="mt-5 block w-full rounded-xl bg-white py-2.5 text-center text-sm font-semibold text-zinc-950 transition hover:bg-amber-400">
+          Commander
+        </a>
+      </article>
+
+      <!-- 3. Deezer -->
+      <article class="glass-card flex flex-col justify-between rounded-2xl border border-zinc-800 p-6 transition hover:border-purple-500/40">
+        <div>
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-white">Deezer</h2>
+            <span class="rounded-full bg-purple-500/10 px-2.5 py-0.5 text-[11px] font-medium text-purple-400">Musique</span>
+          </div>
+          <p class="mt-1 text-xs text-zinc-400">Écoute illimitée, qualité HiFi et mode hors ligne.</p>
+
+          <div class="mt-4 rounded-xl border border-zinc-800 bg-zinc-900/70 px-3 py-2 text-xs flex justify-between text-zinc-300">
+            <span>Durée incluse</span>
+            <span class="font-semibold text-white">12 mois</span>
+          </div>
+
+          <div class="mt-5 flex items-baseline gap-2">
+            <span class="text-3xl font-bold text-white">35€</span>
+            <span class="text-xs text-zinc-500">/ 12 mois</span>
+          </div>
+        </div>
+        <a href="https://t.me/Skhan210?text=Bonjour,%20je%20souhaite%20commander%20Deezer%20(12%20mois%20%C3%A0%2035%E2%82%AC)." target="_blank" rel="noopener noreferrer"
+           class="mt-5 block w-full rounded-xl bg-white py-2.5 text-center text-sm font-semibold text-zinc-950 transition hover:bg-purple-400">
+          Commander
+        </a>
+      </article>
+
+      <!-- 4. Disney+ -->
+      <article class="glass-card flex flex-col justify-between rounded-2xl border border-zinc-800 p-6 transition hover:border-blue-500/40">
+        <div>
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-white">Disney+</h2>
+            <span class="rounded-full bg-blue-500/10 px-2.5 py-0.5 text-[11px] font-medium text-blue-400">Streaming</span>
+          </div>
+          <p class="mt-1 text-xs text-zinc-400">Films & séries Disney, Marvel, Star Wars :</p>
+
+          <div class="mt-4 grid grid-cols-2 gap-2" id="group-disney">
+            <button type="button" onclick="selectPlan('disney', '1 mois', 5, this)" class="btn-active rounded-xl border border-zinc-800 bg-zinc-900 px-2 py-2 text-xs font-medium text-zinc-300 transition cursor-pointer">1 mois — 5€</button>
+            <button type="button" onclick="selectPlan('disney', '3 mois', 20, this)" class="rounded-xl border border-zinc-800 bg-zinc-900 px-2 py-2 text-xs font-medium text-zinc-300 hover:border-zinc-600 transition cursor-pointer">3 mois — 20€</button>
+          </div>
+
+          <div class="mt-5 flex items-baseline gap-2">
+            <span id="price-disney" class="text-3xl font-bold text-white">5€</span>
+            <span id="label-disney" class="text-xs text-zinc-500">/ 1 mois</span>
+          </div>
+        </div>
+        <a id="cta-disney" href="https://t.me/Skhan210?text=Bonjour,%20je%20souhaite%20Disney%2B%20(1%20mois%20%C3%A0%205%E2%82%AC)." target="_blank" rel="noopener noreferrer"
+           class="mt-5 block w-full rounded-xl bg-white py-2.5 text-center text-sm font-semibold text-zinc-950 transition hover:bg-blue-400">
+          Commander
+        </a>
+      </article>
+
+      <!-- 5. Netflix 4K -->
+      <article class="glass-card flex flex-col justify-between rounded-2xl border border-zinc-800 p-6 transition hover:border-red-500/40">
+        <div>
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-white">Netflix 4K</h2>
+            <span class="rounded-full bg-red-500/10 px-2.5 py-0.5 text-[11px] font-medium text-red-400">Ultra HD</span>
+          </div>
+          <p class="mt-1 text-xs text-zinc-400">Qualité 4K Ultra HD, catalogue complet.</p>
+
+          <div class="mt-4 rounded-xl border border-zinc-800 bg-zinc-900/70 px-3 py-2 text-xs flex justify-between text-zinc-300">
+            <span>Durée incluse</span>
+            <span class="font-semibold text-white">6 mois</span>
+          </div>
+
+          <div class="mt-5 flex items-baseline gap-2">
+            <span class="text-3xl font-bold text-white">30€</span>
+            <span class="text-xs text-zinc-500">/ 6 mois</span>
+          </div>
+        </div>
+        <a href="https://t.me/Skhan210?text=Bonjour,%20je%20souhaite%20Netflix%204K%20(6%20mois%20%C3%A0%2030%E2%82%AC)." target="_blank" rel="noopener noreferrer"
+           class="mt-5 block w-full rounded-xl bg-white py-2.5 text-center text-sm font-semibold text-zinc-950 transition hover:bg-red-400">
+          Commander
+        </a>
+      </article>
+
+      <!-- 6. Paramount+ -->
+      <article class="glass-card flex flex-col justify-between rounded-2xl border border-zinc-800 p-6 transition hover:border-sky-500/40">
+        <div>
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-white">Paramount+</h2>
+            <span class="rounded-full bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-medium text-sky-400">Streaming</span>
+          </div>
+          <p class="mt-1 text-xs text-zinc-400">Films, blockbusters et séries exclusives.</p>
+
+          <div class="mt-4 rounded-xl border border-zinc-800 bg-zinc-900/70 px-3 py-2 text-xs flex justify-between text-zinc-300">
+            <span>Durée incluse</span>
+            <span class="font-semibold text-white">12 mois</span>
+          </div>
+
+          <div class="mt-5 flex items-baseline gap-2">
+            <span class="text-3xl font-bold text-white">20€</span>
+            <span class="text-xs text-zinc-500">/ 12 mois</span>
+          </div>
+        </div>
+        <a href="https://t.me/Skhan210?text=Bonjour,%20je%20souhaite%20commander%20Paramount%2B%20(12%20mois%20%C3%A0%2020%E2%82%AC)." target="_blank" rel="noopener noreferrer"
+           class="mt-5 block w-full rounded-xl bg-white py-2.5 text-center text-sm font-semibold text-zinc-950 transition hover:bg-sky-400">
+          Commander
+        </a>
+      </article>
+
+      <!-- 7. Crunchyroll -->
+      <article class="glass-card flex flex-col justify-between rounded-2xl border border-zinc-800 p-6 transition hover:border-orange-500/40">
+        <div>
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-white">Crunchyroll</h2>
+            <span class="rounded-full bg-orange-500/10 px-2.5 py-0.5 text-[11px] font-medium text-orange-400">Anime</span>
+          </div>
+          <p class="mt-1 text-xs text-zinc-400">Animes en simulcast sans pub :</p>
+
+          <div class="mt-4 grid grid-cols-2 gap-2" id="group-crunchyroll">
+            <button type="button" onclick="selectPlan('crunchyroll', '1 mois', 6, this)" class="btn-active rounded-xl border border-zinc-800 bg-zinc-900 px-2 py-2 text-xs font-medium text-zinc-300 transition cursor-pointer">1 mois — 6€</button>
+            <button type="button" onclick="selectPlan('crunchyroll', '3 mois', 15, this)" class="rounded-xl border border-zinc-800 bg-zinc-900 px-2 py-2 text-xs font-medium text-zinc-300 hover:border-zinc-600 transition cursor-pointer">3 mois — 15€</button>
+            <button type="button" onclick="selectPlan('crunchyroll', '12 mois', 30, this)" class="col-span-2 rounded-xl border border-zinc-800 bg-zinc-900 px-2 py-2 text-xs font-medium text-zinc-300 hover:border-zinc-600 transition cursor-pointer">12 mois — 30€</button>
+          </div>
+
+          <div class="mt-5 flex items-baseline gap-2">
+            <span id="price-crunchyroll" class="text-3xl font-bold text-white">6€</span>
+            <span id="label-crunchyroll" class="text-xs text-zinc-500">/ 1 mois</span>
+          </div>
+        </div>
+        <a id="cta-crunchyroll" href="https://t.me/Skhan210?text=Bonjour,%20je%20souhaite%20Crunchyroll%20(1%20mois%20%C3%A0%206%E2%82%AC)." target="_blank" rel="noopener noreferrer"
+           class="mt-5 block w-full rounded-xl bg-white py-2.5 text-center text-sm font-semibold text-zinc-950 transition hover:bg-orange-400">
+          Commander
+        </a>
+      </article>
+
+      <!-- 8. NordVPN -->
+      <article class="glass-card flex flex-col justify-between rounded-2xl border border-zinc-800 p-6 transition hover:border-cyan-500/40">
+        <div>
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-white">NordVPN</h2>
+            <span class="rounded-full bg-cyan-500/10 px-2.5 py-0.5 text-[11px] font-medium text-cyan-400">Sécurité</span>
+          </div>
+          <p class="mt-1 text-xs text-zinc-400">Navigation privée, rapide et chiffrée.</p>
+
+          <div class="mt-4 rounded-xl border border-zinc-800 bg-zinc-900/70 px-3 py-2 text-xs flex justify-between text-zinc-300">
+            <span>Durée incluse</span>
+            <span class="font-semibold text-white">12 mois</span>
+          </div>
+
+          <div class="mt-5 flex items-baseline gap-2">
+            <span class="text-3xl font-bold text-white">30€</span>
+            <span class="text-xs text-zinc-500">/ 12 mois</span>
+          </div>
+        </div>
+        <a href="https://t.me/Skhan210?text=Bonjour,%20je%20souhaite%20commander%20NordVPN%20(12%20mois%20%C3%A0%2030%E2%82%AC)." target="_blank" rel="noopener noreferrer"
+           class="mt-5 block w-full rounded-xl bg-white py-2.5 text-center text-sm font-semibold text-zinc-950 transition hover:bg-cyan-400">
+          Commander
+        </a>
+      </article>
+
+      <!-- 9. Malwarebytes -->
+      <article class="glass-card flex flex-col justify-between rounded-2xl border border-zinc-800 p-6 transition hover:border-rose-500/40">
+        <div>
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-white">Malwarebytes</h2>
+            <span class="rounded-full bg-rose-500/10 px-2.5 py-0.5 text-[11px] font-medium text-rose-400">Antivirus</span>
+          </div>
+          <p class="mt-1 text-xs text-zinc-400">Protection avancée contre les malwares.</p>
+
+          <div class="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] font-medium text-amber-300">
+            Attention : valable pour 1 seul appareil.
+          </div>
+
+          <div class="mt-3 rounded-xl border border-zinc-800 bg-zinc-900/70 px-3 py-2 text-xs flex justify-between text-zinc-300">
+            <span>Durée incluse</span>
+            <span class="font-semibold text-white">12 mois</span>
+          </div>
+
+          <div class="mt-5 flex items-baseline gap-2">
+            <span class="text-3xl font-bold text-white">15€</span>
+            <span class="text-xs text-zinc-500">/ 12 mois</span>
+          </div>
+        </div>
+        <a href="https://t.me/Skhan210?text=Bonjour,%20je%20souhaite%20commander%20Malwarebytes%20(12%20mois,%201%20seul%20appareil%20%C3%A0%2015%E2%82%AC)." target="_blank" rel="noopener noreferrer"
+           class="mt-5 block w-full rounded-xl bg-white py-2.5 text-center text-sm font-semibold text-zinc-950 transition hover:bg-rose-400">
+          Commander
+        </a>
+      </article>
+
+      <!-- 10. Xbox Game Pass -->
+      <article class="glass-card flex flex-col justify-between rounded-2xl border border-zinc-800 p-6 transition hover:border-emerald-500/40">
+        <div>
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-white">Xbox Game Pass</h2>
+            <span class="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400">Gaming</span>
+          </div>
+          <p class="mt-2 text-xs text-zinc-400">
+            Contactez-moi sur Telegram pour connaître les tarifs et disponibilités en direct.
+          </p>
+        </div>
+        <a href="https://t.me/Skhan210?text=Bonjour,%20je%20souhaite%20conna%C3%AEtre%20les%20tarifs%20pour%20Xbox%20Game%20Pass." target="_blank" rel="noopener noreferrer"
+           class="mt-6 block w-full rounded-xl border border-zinc-700 bg-zinc-900 py-2.5 text-center text-sm font-semibold text-white transition hover:border-emerald-400 hover:bg-emerald-500 hover:text-zinc-950">
+          Tarifs en privé
+        </a>
+      </article>
+
+      <!-- 11. Discord Nitro -->
+      <article class="glass-card flex flex-col justify-between rounded-2xl border border-zinc-800 p-6 transition hover:border-indigo-500/40">
+        <div>
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-white">Discord Nitro</h2>
+            <span class="rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-[11px] font-medium text-indigo-400">Communauté</span>
+          </div>
+          <p class="mt-2 text-xs text-zinc-400">
+            Contactez-moi en privé sur Telegram pour les tarifs et la disponibilité.
+          </p>
+        </div>
+        <a href="https://t.me/Skhan210?text=Bonjour,%20je%20souhaite%20conna%C3%AEtre%20les%20tarifs%20pour%20Discord%20Nitro." target="_blank" rel="noopener noreferrer"
+           class="mt-6 block w-full rounded-xl border border-zinc-700 bg-zinc-900 py-2.5 text-center text-sm font-semibold text-white transition hover:border-indigo-400 hover:bg-indigo-500 hover:text-white">
+          Contacter en privé
+        </a>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-800/80 py-8 text-center text-xs text-zinc-500">
+    © 2026 PassStream — Commandes exclusivement via <a href="https://t.me/Skhan210" target="_blank" class="text-zinc-300 underline">t.me/Skhan210</a>
+  </footer>
+
+  <script>
+    // Bloquer le scroll tant que la modale est ouverte
+    document.body.style.overflow = 'hidden';
+
+    function checkOkay() {
+      const input = document.getElementById('confirm-input').value.trim().toLowerCase();
+      const btn = document.getElementById('confirm-btn');
+
+      if (input === 'okay') {
+        btn.disabled = false;
+        btn.className = 'mt-4 w-full rounded-xl bg-emerald-500 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400 cursor-pointer';
+      } else {
+        btn.disabled = true;
+        btn.className = 'mt-4 w-full rounded-xl bg-zinc-800 py-2.5 text-sm font-semibold text-zinc-500 transition cursor-not-allowed';
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('dev-modal').style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    // Sélecteurs dynamiques des abonnements
+    const names = {
+      spotify: 'Spotify / Standard',
+      disney: 'Disney+',
+      crunchyroll: 'Crunchyroll'
+    };
+
+    function selectPlan(product, label, price, clickedBtn) {
+      const group = document.getElementById('group-' + product);
+      const buttons = group.querySelectorAll('button');
+      buttons.forEach(btn => btn.classList.remove('btn-active'));
+
+      clickedBtn.classList.add('btn-active');
+
+      document.getElementById('price-' + product).textContent = price + '€';
+      document.getElementById('label-' + product).textContent = '/ ' + label;
+
+      const message = `Bonjour, je souhaite commander ${names[product]} (${label} à ${price}€).`;
+      document.getElementById('cta-' + product).href = 'https://t.me/Skhan210?text=' + encodeURIComponent(message);
+    }
+  </script>
+</body>
+</html>
